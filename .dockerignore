@@ -1,0 +1,9 @@
+# Keep the Docker build context small and the image clean.
+node_modules
+dist
+.run
+.tanstack
+.git
+*.log
+.DS_Store
+.render-service.json

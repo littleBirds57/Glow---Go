@@ -1,0 +1,38 @@
+# Render Blueprint — Glow & Go mobile beauty site.
+#
+# How to deploy (see /home/team/shared/render-runbook.md for the full runbook):
+#   1. Push this repo to GitHub and connect it to the Render account
+#      (dashboard: New + → Blueprint → pick the repo → Apply).
+#   2. The service is created from this file and builds via ./Dockerfile.
+#      Copy the assigned URL — https://<service-name>.onrender.com — then set
+#      SITE_URL to that URL (and DATABASE_URL to the Neon connection string) in
+#      the service's Environment tab and re-deploy. SITE_URL is a build-time
+#      var: the redeploy bakes the live domain into canonical/og/JSON-LD,
+#      robots.txt, and sitemap.xml, and drops the robots noindex meta.
+#   3. Future site changes: git push (autoDeploy) or Manual Deploy → Deploy
+#      latest commit.
+#
+# NOTE: the free plan spins the service down after ~15 min of inactivity and
+# wakes it on the next request (first load can take 30–60 s).
+
+services:
+  - type: web
+    name: glow-and-go
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: .
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    previewsEnabled: false # free plan has no preview environments
+    envVars:
+      # Neon connection string — set in the dashboard (or via deploy-render.sh,
+      # which forwards the shell's DATABASE_URL). sync: false = set manually.
+      - key: DATABASE_URL
+        sync: false
+      # Live canonical origin, e.g. https://glow-and-go.onrender.com. Read at
+      # BUILD time by vite.config.ts + scripts/gen-seo-files.ts. Unset until the
+      # first deploy reveals the URL; set it once and re-deploy.
+      - key: SITE_URL
+        sync: false
