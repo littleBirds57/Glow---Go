@@ -43,7 +43,7 @@ auth_header() { printf 'Authorization: Bearer %s' "$RENDER_API_KEY"; }
 
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
-require_key() { : "${RENDER_API_KEY:?set RENDER_API_KEY (the owner's Render API key)}"; }
+require_key() { : "${RENDER_API_KEY:?set RENDER_API_KEY (the owner Render API key)}"; }
 
 # --- Phase 1: create the web service -----------------------------------------
 if [ "${1:-}" = "create" ]; then
